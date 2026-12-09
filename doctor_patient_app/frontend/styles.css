@@ -1296,3 +1296,48 @@ body {
     opacity: 0.5;
     cursor: not-allowed;
 }
+
+/* ============================================================
+   Medical-summary screen layout refresh (reference design)
+   ============================================================ */
+body { padding: 0; background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%); }
+.container { width: min(100% - 60px, 1500px); max-width: 1500px; margin: 0 auto; border-radius: 0 0 8px 8px; box-shadow: 0 8px 24px rgba(15,23,42,.22); }
+.header { padding: 8px 20px; min-height: 36px; background: linear-gradient(110deg,#2563eb,#1e40af); }
+.header h1 { margin: 0; font-size: 1.35rem; line-height: 1.35; }
+.header > p { display: none; }
+.controls-section { padding: 10px 16px 14px; background: #f3f6fb; border-bottom: 1px solid #dce3ed; }
+.control-row { display: block; }
+.language-group { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; margin-bottom: 10px; }
+.language-control { min-width: 0; }
+.language-control label { display: inline-block; margin: 0 0 4px; font-size: .78rem; font-weight: 600; }
+.language-control select { width: 100%; min-height: 30px; padding: 5px 9px; font-size: .78rem; border: 1px solid #d7dee8; border-radius: 4px; background: #fff; }
+.button-group { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 10px; }
+.button-group .btn { min-height: 28px; padding: 6px 12px; border-radius: 5px; font-size: .75rem; line-height: 1.2; }
+.status-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }
+.status-box, .timer-box, .checkbox-group { min-height: 30px; padding: 6px 10px; border: 1px solid #dce3ed; border-radius: 4px; background: #fff; box-shadow: 0 1px 2px rgba(15,23,42,.05); font-size: .72rem; }
+.boxes-section { display: block; padding: 16px; background: #f7f9fc; }
+.boxes-section .box { width: 100%; margin: 0; }
+#box-doctor-container, #box-patient-container { display: none !important; }
+.box-1 { border: 1px solid #dce3ed; border-left: 3px solid #3979e8; border-radius: 7px; box-shadow: 0 2px 5px rgba(15,23,42,.10); overflow: hidden; }
+.box-1 .box-header { min-height: 36px; padding: 8px 12px; background: #fff; }
+.box-1 .box-header h2 { font-size: .9rem; }
+.box-1 .box-content { min-height: 285px; max-height: 290px; padding: 10px 12px; overflow-y: auto; background: #f8fafc; line-height: 1.55; }
+.medical-summary-section { padding: 0 16px 16px; background: #f7f9fc; border: 0; }
+.summary-container { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.summary-panel { border: 1px solid #dce3ed; border-radius: 7px; box-shadow: 0 2px 5px rgba(15,23,42,.10); }
+.summary-header { min-height: 40px; padding: 8px 12px; background: linear-gradient(110deg,#2563eb,#1e40af); }
+.summary-header h2 { font-size: .9rem; }
+.toggle-btn { width: 24px; height: 24px; font-size: .85rem; }
+.summary-content { min-height: 55px; max-height: 260px; padding: 12px; font-size: .78rem; line-height: 1.5; }
+.export-section { display: flex; justify-content: center; align-items: center; gap: 9px; padding: 12px 16px; background: #f3f6fb; border-top: 2px solid #e1e7f0; }
+.export-section .btn { min-height: 30px; padding: 7px 13px; border-radius: 5px; font-size: .75rem; }
+.footer { display: none; }
+@media (max-width: 700px) {
+ .container { width: 100%; }
+ .header h1 { font-size: 1.05rem; }
+ .controls-section, .boxes-section { padding: 10px; }
+ .language-group { grid-template-columns: 1fr; gap: 8px; }
+ .button-group .btn { flex: 1 1 calc(50% - 7px); }
+ .summary-container { grid-template-columns: 1fr; }
+ .box-1 .box-content { min-height: 220px; max-height: 260px; }
+}
