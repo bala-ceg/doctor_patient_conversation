@@ -31,3 +31,6 @@ reportlab==4.0.7
 # Azure Storage (for PDF uploads)
 azure-storage-blob==12.19.0
 azure-core==1.29.5
+
+# Audio processing (audio_stream.py)
+numpy>=1.26

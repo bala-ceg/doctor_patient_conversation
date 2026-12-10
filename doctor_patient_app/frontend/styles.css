@@ -3,16 +3,16 @@
    ============================================================ */
 
 :root {
-    --primary-blue: #2563eb;
-    --success-green: #10b981;
-    --danger-red: #ef4444;
+    --primary-blue: #3f6aa3;
+    --success-green: #28a745;
+    --danger-red: #dc3545;
     --warning-yellow: #f59e0b;
-    --info-cyan: #06b6d4;
-    --dark-bg: #0f172a;
-    --light-bg: #f8fafc;
-    --border-color: #e2e8f0;
-    --text-dark: #1e293b;
-    --text-light: #64748b;
+    --info-cyan: #17a2b8;
+    --dark-bg: #1a3a5c;
+    --light-bg: #f8f9fa;
+    --border-color: #d0d8e8;
+    --text-dark: #1a1a2e;
+    --text-light: #6c757d;
     --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
 }
@@ -1296,3 +1296,146 @@ body {
     opacity: 0.5;
     cursor: not-allowed;
 }
+
+/* ============================================================
+   PULMONOLOGY RAG APP THEME (overrides)
+   Light-blue #deeaf5 headers/buttons, navy #1a3a5c text, Arial,
+   flat bordered panels, grey page background. No gradients.
+   ============================================================ */
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f0f0;
+    padding: 8px;
+}
+
+.container {
+    border-radius: 0;
+    box-shadow: none;
+    border: 1px solid #5f7e9f;
+}
+
+.header,
+.modal-header,
+.summary-header {
+    background: #deeaf5;
+    color: #1a1a2e;
+    border-bottom: 1px solid #5f7e9f;
+}
+
+.header { padding: 14px 20px; }
+.header h1 { font-size: 1.6em; font-weight: 700; color: #1a3a5c; letter-spacing: 0; margin-bottom: 4px; }
+.header p { color: #1a3a5c; font-weight: 400; opacity: 1; }
+.modal-header { border-radius: 8px 8px 0 0; }
+.modal-header h2, .summary-header h2 { color: #1a3a5c; }
+.close-modal, .toggle-btn { color: #1a3a5c; background: rgba(26, 58, 92, 0.1); }
+
+.controls-section {
+    background: #fff;
+    border-bottom: 1px solid #d0d8e8;
+}
+
+.box, .summary-panel, .modal-content {
+    border-radius: 6px;
+    border: 1.5px solid #d0d8e8;
+    box-shadow: none;
+}
+
+.box-header h2, .language-control label { color: #1a3a5c; }
+
+/* Buttons: light blue fill, dark text, no lift/shadow */
+.btn, .btn-primary, .btn-pdf {
+    background: #deeaf5;
+    color: #1a1a2e;
+    border: 1px solid #deeaf5;
+    border-radius: 4px;
+    font-weight: 600;
+    box-shadow: none;
+}
+.btn:hover:not(:disabled),
+.btn-primary:hover:not(:disabled),
+.btn-pdf:hover:not(:disabled) {
+    background: #8ab1eb;
+    transform: none;
+    box-shadow: none;
+}
+.btn-success { background: #28a745; color: #fff; border-color: #28a745; }
+.btn-success:hover:not(:disabled) { background: #218838; transform: none; box-shadow: none; }
+.btn-danger { background: #dc3545; color: #fff; border-color: #dc3545; }
+.btn-danger:hover:not(:disabled) { background: #c82333; transform: none; box-shadow: none; }
+.btn-secondary { background: #6c757d; color: #fff; border-color: #6c757d; }
+.btn-secondary:hover:not(:disabled) { background: #5a6268; transform: none; }
+.btn-info { background: #17a2b8; color: #fff; border-color: #17a2b8; }
+.btn-info:hover:not(:disabled) { background: #138496; transform: none; box-shadow: none; }
+
+.language-control select, input, textarea, select {
+    border: 1.5px solid #d0d8e8;
+    border-radius: 5px;
+}
+.language-control select:hover { border-color: #8ab1eb; }
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: #deeaf5;
+    box-shadow: 0 0 5px rgba(222, 234, 245, 0.8);
+}
+
+.completion-banner {
+    background: #deeaf5;
+    color: #1a3a5c;
+    border-bottom: 1px solid #5f7e9f;
+}
+.summary-section.info-section { background: #eef4fc; color: #1a3a5c; border-left: 3px solid #deeaf5; }
+.error-modal-header { background: #dc3545; color: #fff; }
+.error-modal-header h2 { color: #fff; }
+
+/* Review fixes: contrast, gradients, focus, box markers */
+.participant-tag { color: #1a3a5c; background: #fff; border: 1px solid #5f7e9f; }
+.participant-separator { color: #1a3a5c; }
+.export-section, .box-1, .box-2, .box-3 { background: #fff; }
+.box { border-left-width: 5px; }
+input:focus, textarea:focus, select:focus {
+    border-color: #5a87c5;
+    box-shadow: 0 0 5px rgba(90, 135, 197, 0.5);
+}
+.box.box-1 { border-left-color: #5a87c5; }
+.box.box-2 { border-left-color: #28a745; }
+.box.box-3 { border-left-color: #f59e0b; }
+
+/* ---- Fix round 2 ---- */
+/* 1. one-line controls */
+.control-row { flex-wrap: nowrap; gap: 16px; margin-bottom: 10px; }
+.language-group { flex: 0 1 auto; min-width: 0; gap: 12px; }
+.language-control { display: flex; align-items: center; gap: 6px; flex: 0 1 auto; }
+.language-control label { margin-bottom: 0; white-space: nowrap; }
+.language-control select { width: auto; padding: 6px 8px; }
+.button-group { display: flex; flex-wrap: nowrap; gap: 6px; }
+.btn { padding: 7px 12px; font-size: 0.85em; }
+.controls-section { padding: 12px 16px; }
+.status-row { gap: 16px; }
+@media (max-width: 1100px) { .control-row { flex-wrap: wrap; } .button-group { flex-wrap: wrap; } }
+
+/* 2. less space above conversation titles */
+.boxes-section { padding: 8px 16px 16px; gap: 12px; min-height: 0; }
+
+/* 4. lighter buttons, PCES blue kept for primary */
+.btn-success { background: #d4edda; color: #155724; border-color: #b7dfc1; }
+.btn-success:hover:not(:disabled) { background: #b7dfc1; }
+.btn-danger { background: #f8d7da; color: #721c24; border-color: #efb9bf; }
+.btn-danger:hover:not(:disabled) { background: #efb9bf; }
+.btn-secondary { background: #e9ecef; color: #343a40; border-color: #d6dade; }
+.btn-secondary:hover:not(:disabled) { background: #d6dade; }
+.btn-info { background: #d1ecf1; color: #0c5460; border-color: #b5dde5; }
+.btn-info:hover:not(:disabled) { background: #b5dde5; }
+
+/* 5. tighter summary line spacing */
+.summary-content { line-height: 1.4; padding: 14px 18px; }
+.summary-content p { margin-bottom: 6px; }
+.summary-section { margin-bottom: 12px; padding: 12px 16px; }
+.box-content { line-height: 1.4; }
+
+/* ---- Fix round 3: status inline with controls, no clipping ---- */
+.controls-section { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.controls-section .control-row { flex: 1 1 auto; min-width: 0; margin-bottom: 0; flex-wrap: wrap; }
+.controls-section .status-row { flex: 0 0 auto; }
+.button-group { flex-wrap: wrap; }
+.btn { padding: 6px 10px; font-size: 0.82em; }

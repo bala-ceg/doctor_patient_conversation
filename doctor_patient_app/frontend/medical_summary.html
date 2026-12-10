@@ -12,8 +12,8 @@
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: Arial, sans-serif;
+            background: #f0f0f0;
             min-height: 100vh;
             padding: 20px;
         }
@@ -88,7 +88,7 @@
 
         textarea:focus {
             outline: none;
-            border-color: #667eea;
+            border-color: #8ab1eb;
         }
 
         textarea.conversation-input {
@@ -158,7 +158,7 @@
             text-align: center;
             padding: 20px;
             font-size: 16px;
-            color: #667eea;
+            color: #5a87c5;
         }
 
         .loading::after {
@@ -201,7 +201,7 @@
         .back-link {
             display: inline-block;
             margin-bottom: 20px;
-            color: #667eea;
+            color: #5a87c5;
             text-decoration: none;
             font-weight: 600;
         }
@@ -209,6 +209,13 @@
         .back-link:hover {
             text-decoration: underline;
         }
+    
+        /* Pulmonology RAG app theme */
+        .container { border-radius: 0; border: 1px solid #5f7e9f; box-shadow: none; }
+        h1 { color: #1a3a5c; background: #deeaf5; padding: 12px; border-bottom: 1px solid #5f7e9f; }
+        button { border-radius: 4px; box-shadow: none; }
+        button.generate { background: #deeaf5; color: #1a1a2e; }
+        button.generate:hover { background: #8ab1eb; }
     </style>
 </head>
 <body>
