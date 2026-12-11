@@ -165,6 +165,26 @@ class DoctorPatientApp {
         this.patientLang = this.patientLangSelect.value;
         this.updateBoxVisibility();
 
+        // Prefill participants from the URL, e.g. ?doctor=Name&doctor_id=...&patient=Name&patient_id=...
+        const params = new URLSearchParams(window.location.search);
+        const fromUrl = (name, id) => {
+            const full = (name || "").trim();
+            if (!full) return null;
+            const [first, ...rest] = full.split(/\s+/);
+            return { id: id || null, patient_id: id || null, first_name: first, last_name: rest.join(" "), full_name: full };
+        };
+        this.urlDoctor = fromUrl(params.get("doctor"), params.get("doctor_id"));
+        this.urlPatient = fromUrl(params.get("patient"), params.get("patient_id"));
+        if (this.urlDoctor) {
+            this.selectedDoctor = { ...this.urlDoctor };
+            this.currentDoctorName.textContent = this.urlDoctor.full_name;
+        }
+        if (this.urlPatient) {
+            this.selectedPatient = { ...this.urlPatient };
+            this.currentPatientName.textContent = this.urlPatient.full_name;
+        }
+        if (this.selectedDoctor && this.selectedPatient) this.startBtn.disabled = false;
+
         // PDF generation buttons
         this.pdfConversationBtn.addEventListener("click", () => this.generatePDF("conversation"));
         this.pdfPatientSummaryBtn.addEventListener("click", () => this.generatePDF("patient_summary"));
@@ -315,7 +335,7 @@ class DoctorPatientApp {
         this.doctorSuggestions.style.display = "none";
         
         this.doctorInfo.innerHTML = `
-            <strong>${doctor.full_name}</strong><br>
+            <strong>${this.escapeHtml(doctor.full_name)}</strong><br>
             Doctor from pces_users table
         `;
         
@@ -397,8 +417,8 @@ class DoctorPatientApp {
         this.patientSuggestions.style.display = "none";
         
         this.patientInfo.innerHTML = `
-            <strong>${patient.full_name}</strong><br>
-            Patient ID: ${patient.patient_id}
+            <strong>${this.escapeHtml(patient.full_name)}</strong><br>
+            Patient ID: ${this.escapeHtml(patient.patient_id ?? "-")}
         `;
         
         this.checkModalSelection();
@@ -417,14 +437,33 @@ class DoctorPatientApp {
         this.patientSuggestions.innerHTML = "";
         this.doctorInfo.innerHTML = "";
         this.patientInfo.innerHTML = "";
+        // Keep the current (or URL-passed) participants pre-selected
+        const doctor = this.selectedDoctor || this.urlDoctor;
+        const patient = this.selectedPatient || this.urlPatient;
+        // Remember what was confirmed, so cancelling the popup can restore it
+        this.committedDoctor = this.selectedDoctor;
+        this.committedPatient = this.selectedPatient;
         this.selectedDoctor = null;
         this.selectedPatient = null;
+        if (doctor) this.selectDoctor(doctor);
+        if (patient) this.selectPatient(patient);
+    }
+
+    escapeHtml(value) {
+        const div = document.createElement("div");
+        div.textContent = String(value);
+        return div.innerHTML.replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
     
     /**
      * Close participant selection modal
      */
     closeModalDialog() {
+        // Closing without confirming discards picks made in the popup
+        if (this.modal.style.display !== "none") {
+            this.selectedDoctor = this.committedDoctor ?? null;
+            this.selectedPatient = this.committedPatient ?? null;
+        }
         this.modal.style.display = "none";
         this.doctorSuggestions.style.display = "none";
         this.patientSuggestions.style.display = "none";
@@ -456,7 +495,9 @@ class DoctorPatientApp {
         this.startBtn.disabled = false;
         this.selectParticipantsBtn.textContent = "👥 Change Participants";
         
-        // Close modal
+        // Close modal, keeping the confirmed picks
+        this.committedDoctor = this.selectedDoctor;
+        this.committedPatient = this.selectedPatient;
         this.closeModalDialog();
         
         console.log("✓ Participants selected:", this.selectedDoctor.full_name, "↔", this.selectedPatient.full_name);
