@@ -1457,6 +1457,23 @@ input:focus, textarea:focus, select:focus {
 }
 .name-field { display: inline-block; color: #1a3a5c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .controls-section .button-group .btn { flex: 1 1 0; min-width: 0; }
-.boxes-section { grid-template-rows: 1fr; }
+
+/* ---- Fix round 6: buttons + status on one line, single non-scrolling page ---- */
+.controls-section .language-group { order: 1; flex: 1 1 100%; }
+.controls-section .button-group { order: 2; flex: 1 1 auto; flex-wrap: nowrap; }
+.controls-section .status-row { order: 3; margin-left: 0; flex: 0 0 auto; flex-wrap: nowrap; }
+.controls-section .button-group .btn { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.checkbox-group { display: none; }   /* auto-scroll stays on (checkbox is checked) */
+
+html, body { height: 100%; }
+body { overflow: hidden; }
+.container { height: 100%; display: flex; flex-direction: column; }
+.container > * { flex: 0 0 auto; }
+.container > .boxes-section {
+    flex: 1 1 auto; min-height: 0; overflow-y: auto;
+    grid-auto-rows: minmax(200px, 1fr);
+}
 .box { min-height: 0; }
-.boxes-section.fit .box-content { max-height: none; min-height: 0; }
+.box-content { max-height: none; min-height: 0; }
+.container > .medical-summary-section,
+.container > .pdf-section { max-height: 30vh; overflow-y: auto; }
