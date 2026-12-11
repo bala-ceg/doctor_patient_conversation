@@ -1439,3 +1439,24 @@ input:focus, textarea:focus, select:focus {
 .controls-section .status-row { flex: 0 0 auto; }
 .button-group { flex-wrap: wrap; }
 .btn { padding: 6px 10px; font-size: 0.82em; }
+
+/* ---- Fix round 4: fields (languages + status) on one line, buttons below ---- */
+.controls-section .control-row { display: contents; }
+.controls-section .language-group { order: 1; flex: 0 0 auto; }
+.controls-section .status-row { order: 2; margin-left: auto; flex: 0 0 auto; gap: 10px; }
+.controls-section .button-group { order: 3; flex: 1 1 100%; }
+.status-box, .timer-box, .checkbox-group { padding: 5px 12px; box-shadow: none; border-width: 1px; font-size: 0.9em; }
+.checkbox-group label { font-size: 0.95em; }
+.box-header h2 { font-size: 1em; white-space: nowrap; }
+
+/* ---- Fix round 5: equal-width fields and buttons, full-height boxes ---- */
+.controls-section .language-control select,
+.name-field {
+    width: 170px; padding: 6px 8px; font-size: 0.95em; font-weight: 600;
+    border: 1px solid #5f7e9f; border-radius: 8px; background: #fff;
+}
+.name-field { display: inline-block; color: #1a3a5c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.controls-section .button-group .btn { flex: 1 1 0; min-width: 0; }
+.boxes-section { grid-template-rows: 1fr; }
+.box { min-height: 0; }
+.boxes-section.fit .box-content { max-height: none; min-height: 0; }

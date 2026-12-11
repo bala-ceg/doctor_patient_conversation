@@ -11,14 +11,6 @@
         <!-- Header -->
         <header class="header">
             <h1>🎤 Doctor-Patient Interactive Conversation</h1>
-            <p>Real-time Speech-to-Text & Two-Way Translation</p>
-            
-            <!-- Participant Info Display -->
-            <div id="participant-info" class="participant-info" style="display: none;">
-                <span class="participant-tag">👨‍⚕️ <strong id="current-doctor-name">-</strong></span>
-                <span class="participant-separator">↔</span>
-                <span class="participant-tag">👤 <strong id="current-patient-name">-</strong></span>
-            </div>
         </header>
 
         <!-- Controls Section -->
@@ -26,6 +18,11 @@
             <div class="control-row">
                 <!-- Language Selection -->
                 <div class="language-group">
+                    <div class="language-control">
+                        <label>👨‍⚕️ Doctor Name:</label>
+                        <span id="current-doctor-name" class="name-field">-</span>
+                    </div>
+
                     <div class="language-control">
                         <label for="doctor-lang">🏥 Doctor Language:</label>
                         <select id="doctor-lang">
@@ -46,6 +43,11 @@
                             <option value="as">Assamese (as)</option>
                             <option value="ur">Urdu (ur)</option>
                         </select>
+                    </div>
+
+                    <div class="language-control">
+                        <label>👤 Patient Name:</label>
+                        <span id="current-patient-name" class="name-field">-</span>
                     </div>
 
                     <div class="language-control">
@@ -86,7 +88,7 @@
                         🗑️ Clear
                     </button>
                     <button onclick="window.location.href='/medical-summary'" class="btn btn-primary" title="Generate medical summary from text">
-                        📄 Medical Summary Generator
+                        📄 Medical Summary
                     </button>
                 </div>
             </div>
@@ -126,7 +128,6 @@
             <div class="box box-1">
                 <div class="box-header">
                     <h2>🟦 Box #1: Original Conversation</h2>
-                    <span class="box-info">Raw transcription with speaker tags</span>
                 </div>
                 <div class="box-content" id="box-original">
                     <p class="placeholder">[Waiting for conversation to start...]</p>
@@ -136,7 +137,7 @@
             <!-- Box 2: Doctor Language -->
             <div id="box-doctor-container" class="box box-2">
                 <div class="box-header">
-                    <h2>🟩 Box #2: Doctor's View</h2>
+                    <h2>🟩 Doctor Window</h2>
                     <span class="box-info" id="box-doctor-lang">English</span>
                 </div>
                 <div class="box-content" id="box-doctor">
@@ -147,8 +148,8 @@
             <!-- Box 3: Patient Language -->
             <div id="box-patient-container" class="box box-3">
                 <div class="box-header">
-                    <h2>🟨 Box #3: Patient's View</h2>
-                    <span class="box-info" id="box-patient-lang">Patient Language</span>
+                    <h2>🟨 Patient Window</h2>
+                    <span class="box-info" id="box-patient-lang">English</span>
                 </div>
                 <div class="box-content" id="box-patient">
                     <p class="placeholder">[Waiting for conversation to start...]</p>
@@ -208,13 +209,6 @@
             <span id="export-status" class="export-status"></span>
         </section>
 
-        <!-- Footer -->
-        <footer class="footer">
-            <p>
-                Built with <strong>FastAPI</strong> & <strong>LangChain</strong> • 
-                Real-time Translation & Speaker Diarization
-            </p>
-        </footer>
     </div>
 
     <!-- Participant Selection Modal -->

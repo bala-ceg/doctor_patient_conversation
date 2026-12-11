@@ -12,7 +12,7 @@ class DoctorPatientApp {
         this.recordingStartTime = null;
         this.timerInterval = null;
         this.doctorLang = "en";
-        this.patientLang = "te";
+        this.patientLang = "en";
         
         // Participant info
         this.selectedDoctor = null;
@@ -63,7 +63,6 @@ class DoctorPatientApp {
         this.modalError = document.getElementById("modal-error");
         
         // Participant display
-        this.participantInfo = document.getElementById("participant-info");
         this.currentDoctorName = document.getElementById("current-doctor-name");
         this.currentPatientName = document.getElementById("current-patient-name");
         
@@ -160,7 +159,12 @@ class DoctorPatientApp {
             this.boxPatientLang.textContent = this.getLangName(this.patientLang);
             this.updateBoxVisibility();
         });
-        
+
+        // Apply visibility from the start (same language -> only Box #1)
+        this.doctorLang = this.doctorLangSelect.value;
+        this.patientLang = this.patientLangSelect.value;
+        this.updateBoxVisibility();
+
         // PDF generation buttons
         this.pdfConversationBtn.addEventListener("click", () => this.generatePDF("conversation"));
         this.pdfPatientSummaryBtn.addEventListener("click", () => this.generatePDF("patient_summary"));
@@ -447,7 +451,6 @@ class DoctorPatientApp {
         // Update display
         this.currentDoctorName.textContent = this.selectedDoctor.full_name;
         this.currentPatientName.textContent = this.selectedPatient.full_name;
-        this.participantInfo.style.display = "flex";
         
         // Enable start button
         this.startBtn.disabled = false;
@@ -1909,4 +1912,23 @@ class DoctorPatientApp {
 document.addEventListener("DOMContentLoaded", () => {
     console.log("🚀 Initializing Doctor-Patient Translator App");
     window.app = new DoctorPatientApp();
+
+    // Stretch the three boxes down to the bottom of the screen
+    const boxes = document.querySelector(".boxes-section");
+    const fitBoxes = () => {
+        boxes.style.height = "";
+        boxes.classList.remove("fit");
+        const visible = [...boxes.children].filter(b => b.offsetParent !== null);
+        const tops = new Set(visible.map(b => b.offsetTop));
+        if (tops.size > 1) return; // boxes wrapped onto several rows: keep capped height
+        const top = boxes.getBoundingClientRect().top + window.scrollY;
+        boxes.style.height = Math.max(320, window.innerHeight - top - 20) + "px";
+        boxes.classList.add("fit");
+    };
+    fitBoxes();
+    window.addEventListener("resize", fitBoxes);
+    // Re-fit when the banner above appears or boxes 2/3 are shown/hidden
+    const watch = new ResizeObserver(() => requestAnimationFrame(fitBoxes));
+    watch.observe(document.getElementById("completion-banner"));
+    [...boxes.children].forEach(b => watch.observe(b));
 });
