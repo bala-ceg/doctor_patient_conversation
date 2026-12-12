@@ -1477,3 +1477,10 @@ body { overflow: hidden; }
 .box-content { max-height: none; min-height: 0; }
 .container > .medical-summary-section,
 .container > .pdf-section { max-height: 30vh; overflow-y: auto; }
+
+/* ---- Fix round 7: thinner box title bars, tighter conversation lines ---- */
+.box-header { padding: 6px 14px; min-height: 0; }
+.box-header h2 { font-size: 0.95em; line-height: 1.2; }
+.box-content .speaker-doctor,
+.box-content .speaker-patient { padding-top: 1px; padding-bottom: 1px; margin-bottom: 2px; line-height: 1.25; }
+.box-content { padding-top: 8px; }
