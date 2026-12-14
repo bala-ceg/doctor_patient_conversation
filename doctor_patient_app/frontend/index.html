@@ -75,9 +75,6 @@
 
                 <!-- Main Buttons -->
                 <div class="button-group">
-                    <button id="select-participants-btn" class="btn btn-primary" title="Select doctor and patient">
-                        👥 Select Participants
-                    </button>
                     <button id="start-btn" class="btn btn-success" disabled title="Start recording conversation">
                         🎙️ Start Conversation
                     </button>
@@ -90,6 +87,12 @@
                     <button onclick="window.location.href='/medical-summary'" class="btn btn-primary" title="Generate medical summary from text">
                         📄 Medical Summary
                     </button>
+                    <button id="download-btn" class="btn btn-info" disabled title="Download all boxes as JSON">
+                        💾 Download JSON
+                    </button>
+                    <button id="export-txt-btn" class="btn btn-info" disabled title="Export as formatted text">
+                        📄 Export Text
+                    </button>
                 </div>
             </div>
 
@@ -99,6 +102,8 @@
                     <span class="status-label">Status:</span>
                     <span id="status-text" class="status-value">Ready</span>
                 </div>
+
+                <span id="export-status" class="export-status"></span>
 
                 <div class="timer-box">
                     <span class="timer-label">Duration:</span>
@@ -198,16 +203,6 @@
             <div id="pdf-status" class="pdf-status"></div>
         </section>
 
-        <!-- Export Section -->
-        <section class="export-section">
-            <button id="download-btn" class="btn btn-info" disabled title="Download all boxes as JSON">
-                💾 Download JSON
-            </button>
-            <button id="export-txt-btn" class="btn btn-info" disabled title="Export as formatted text">
-                📄 Export Text
-            </button>
-            <span id="export-status" class="export-status"></span>
-        </section>
 
     </div>
 

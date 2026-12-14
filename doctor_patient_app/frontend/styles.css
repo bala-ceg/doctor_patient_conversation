@@ -1484,3 +1484,7 @@ body { overflow: hidden; }
 .box-content .speaker-doctor,
 .box-content .speaker-patient { padding-top: 1px; padding-bottom: 1px; margin-bottom: 2px; line-height: 1.25; }
 .box-content { padding-top: 8px; }
+
+/* ---- Fix round 8: export buttons in the main button row ---- */
+.controls-section .status-row .export-status:empty { display: none; }
+.controls-section .status-row .export-status { white-space: nowrap; font-size: 0.85em; }

@@ -42,7 +42,8 @@ class DoctorPatientApp {
      */
     initializeElements() {
         // Buttons
-        this.selectParticipantsBtn = document.getElementById("select-participants-btn");
+        // Button removed from the page (participants come from the URL); keep a detached stand-in
+        this.selectParticipantsBtn = document.getElementById("select-participants-btn") || document.createElement("button");
         this.startBtn = document.getElementById("start-btn");
         this.stopBtn = document.getElementById("stop-btn");
         this.clearBtn = document.getElementById("clear-btn");
