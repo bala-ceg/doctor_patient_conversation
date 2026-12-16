@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Doctor-Patient Interactive Conversation</title>
-    <link rel="stylesheet" href="/static/styles.css?v=20261214">
+    <link rel="stylesheet" href="/static/styles.css?v=20261216">
 </head>
 <body>
     <div class="container">
@@ -76,10 +76,10 @@
                 <!-- Main Buttons -->
                 <div class="button-group">
                     <button id="start-btn" class="btn btn-success" disabled title="Start recording conversation">
-                        🎙️ Start Conversation
+                        🎙️ Start
                     </button>
                     <button id="stop-btn" class="btn btn-danger" disabled title="Stop recording and save">
-                        ⛔ Stop Conversation
+                        ⛔ Stop
                     </button>
                     <button id="clear-btn" class="btn btn-secondary" title="Clear all boxes">
                         🗑️ Clear
@@ -88,10 +88,16 @@
                         📄 Medical Summary
                     </button>
                     <button id="download-btn" class="btn btn-info" disabled title="Download all boxes as JSON">
-                        💾 Download JSON
+                        💾 JSON
                     </button>
                     <button id="export-txt-btn" class="btn btn-info" disabled title="Export as formatted text">
-                        📄 Export Text
+                        📄 Text
+                    </button>
+                    <button id="reset-btn" class="btn btn-secondary" title="Reset the page to start a new conversation">
+                        🔄 Reset
+                    </button>
+                    <button id="close-btn" class="btn btn-danger" title="End the session and close this window">
+                        ✖️ Close
                     </button>
                 </div>
             </div>
@@ -355,6 +361,6 @@
         </div>
     </div>
 
-    <script src="/static/app.js?v=20261214"></script>
+    <script src="/static/app.js?v=20261216"></script>
 </body>
 </html>

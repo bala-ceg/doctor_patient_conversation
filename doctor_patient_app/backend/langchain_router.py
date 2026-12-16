@@ -23,6 +23,7 @@ class LangChainRouter:
         self.speaker_changed = False
         # Check if same language (optimization)
         self.same_language = (doctor_lang == patient_lang)
+        self._pending_space = False  # Soniox space-only token waiting for the next word
         
         # Track speakers for diarization fallback
         self.speaker_registry = {}  # Map speaker_id to label
@@ -56,14 +57,23 @@ class LangChainRouter:
         if not isinstance(text, str):
             text = str(text)
         
-        # Clean up text - remove artifacts
-        text = text.replace("<end>", "").strip()
+        # Clean up text - remove artifacts. Keep leading/trailing spaces:
+        # Soniox sends sub-word tokens and carries word breaks in the token text.
+        text = text.replace("<end>", "")
         
         # Remove timestamp patterns like "{o}: 2026-02-01T17:57:44.621955"
-        text = re.sub(r'\{[^}]*\}:\s*\d{4}-\d{2}-\d{2}T[\d:\.]+', '', text).strip()
+        text = re.sub(r'\{[^}]*\}:\s*\d{4}-\d{2}-\d{2}T[\d:\.]+', '', text)
         
-        if not text:
+        if not text.strip():
+            # Space-only token (Soniox sends word breaks as their own tokens):
+            # carry it onto the next final token instead of dropping it.
+            if text and token.get("is_final", False):
+                self._pending_space = True
             return None
+        if token.get("is_final", False) and self._pending_space:
+            if not text[0].isspace():
+                text = " " + text
+            self._pending_space = False
         
         # Get speaker info from token
         # NOTE: Soniox provides 'speaker' key, not 'speaker_id'
@@ -233,6 +243,7 @@ class LangChainRouter:
     def reset(self):
         """Reset router state"""
         self.boxes.reset()
+        self._pending_space = False
         self.token_buffer = []
     
     def set_languages(self, doctor_lang: str, patient_lang: str):

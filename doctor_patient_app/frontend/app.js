@@ -131,6 +131,8 @@ class DoctorPatientApp {
         this.startBtn.addEventListener("click", () => this.startRecording());
         this.stopBtn.addEventListener("click", () => this.stopRecording());
         this.clearBtn.addEventListener("click", () => this.clearAll());
+        document.getElementById("reset-btn")?.addEventListener("click", () => this.resetPage());
+        document.getElementById("close-btn")?.addEventListener("click", () => this.closeSession());
         this.downloadBtn.addEventListener("click", () => this.downloadJSON());
         this.exportTxtBtn.addEventListener("click", () => this.exportText());
         
@@ -936,6 +938,32 @@ class DoctorPatientApp {
         console.log("🗑️ Content cleared");
     }
     
+    /**
+     * Reset: reload the page with the same doctor/patient URL, discarding the conversation
+     */
+    resetPage() {
+        const msg = this.isRecording
+            ? "A conversation is being recorded. Reset anyway? The recording will be discarded."
+            : "Reset the page? The current conversation on screen will be cleared.";
+        if (!window.confirm(msg)) return;
+        window.location.reload();
+    }
+
+    /**
+     * Close: stop any recording, then close the window (browsers only allow this
+     * for windows opened by a script; otherwise ask the user to close the tab)
+     */
+    async closeSession() {
+        if (!window.confirm("End this session and close the window?")) return;
+        if (this.isRecording) {
+            try { await this.stopRecording(); } catch (e) { console.error(e); }
+        }
+        window.close();
+        setTimeout(() => {
+            this.statusText.textContent = "Session ended - you can close this tab";
+        }, 300);
+    }
+
     /**
      * Start timer
      */

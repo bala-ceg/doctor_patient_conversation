@@ -19,7 +19,7 @@ class SonioxWSClient:
     def __init__(self):
         self.ws = None
         self.api_key = os.getenv("SONIOX_API_KEY", "")
-        self.model = os.getenv("SONIOX_MODEL", "stt-rt-v3")
+        self.model = os.getenv("SONIOX_MODEL", "stt-rt-v6")
         self.doctor_lang = "en"
         self.patient_lang = "te"
         self.config_sent = False
@@ -46,11 +46,15 @@ class SonioxWSClient:
         self.patient_lang = patient_lang
         
         try:
-            # Build URL with query parameters (Soniox expects params, not JSON config)
-            url = f"{WS_URL}?apikey={self.api_key}&model={self.model}"
-            print(f"🔗 Connecting to: {WS_URL}?apikey=****&model={self.model}")
+            # API key goes in the Authorization header; Soniox refuses keys sent only
+            # in the start message from 15 Jan 2027.
+            print(f"🔗 Connecting to: {WS_URL} (model={self.model})")
             
-            self.ws = await websockets.connect(url, max_size=8 * 1024 * 1024)
+            self.ws = await websockets.connect(
+                WS_URL,
+                extra_headers={"Authorization": f"Bearer {self.api_key}"},
+                max_size=8 * 1024 * 1024,
+            )
             self.connected = True
             
             # Send initial config as JSON after connection

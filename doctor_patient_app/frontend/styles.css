@@ -1488,3 +1488,8 @@ body { overflow: hidden; }
 /* ---- Fix round 8: export buttons in the main button row ---- */
 .controls-section .status-row .export-status:empty { display: none; }
 .controls-section .status-row .export-status { white-space: nowrap; font-size: 0.85em; }
+
+/* ---- Fix round 9: keep 8 buttons + status + duration on one line ---- */
+.controls-section .button-group { flex: 1 1 0; min-width: 0; gap: 5px; }
+.controls-section .button-group .btn { padding: 7px 6px; }
+.controls-section .button-group .btn { min-width: max-content; }
