@@ -177,6 +177,24 @@ class DoctorPatientApp {
             return { id: id || null, patient_id: id || null, first_name: first, last_name: rest.join(" "), full_name: full };
         };
         this.urlDoctor = fromUrl(params.get("doctor"), params.get("doctor_id"));
+
+        // Clinician role from the URL (e.g. role=Nurse); labels default to Doctor
+        // Accepts e.g. "Nurse", "Office Admin", "office_admin", "OfficeAdmin"
+        const role = (params.get("role") || "")
+            .replace(/[_-]+/g, " ")
+            .replace(/([a-z])([A-Z])/g, "$1 $2")
+            .trim();
+        this.clinicianRole = /^[A-Za-z][A-Za-z ]{0,30}$/.test(role)
+            ? role.toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase()).replace(/\s+/g, " ")
+            : "Doctor";
+        this.clinicianIcon = /admin/i.test(this.clinicianRole) ? "🧑‍💼"
+            : this.clinicianRole === "Doctor" ? "👨‍⚕️" : "🧑‍⚕️";
+        if (this.clinicianRole !== "Doctor") {
+            const setText = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+            setText("clinician-name-label", `${this.clinicianIcon} ${this.clinicianRole} Name:`);
+            setText("clinician-lang-label", `🏥 ${this.clinicianRole} Language:`);
+            setText("clinician-window-title", `🟩 ${this.clinicianRole} Window`);
+        }
         this.urlPatient = fromUrl(params.get("patient"), params.get("patient_id"));
         if (this.urlDoctor) {
             this.selectedDoctor = { ...this.urlDoctor };
@@ -895,7 +913,7 @@ class DoctorPatientApp {
                 // Detect speaker from the line
                 if (line.includes('[Doctor]:')) {
                     // Replace the tag with colored span and add styling
-                    return `<div class="speaker-doctor">${line.replace('[Doctor]:', '<strong>👨‍⚕️ Doctor:</strong>')}</div>`;
+                    return `<div class="speaker-doctor">${line.replace('[Doctor]:', `<strong>${this.clinicianTag()}:</strong>`)}</div>`;
                 } else if (line.includes('[Patient]:')) {
                     // Replace the tag with colored span and add styling
                     return `<div class="speaker-patient">${line.replace('[Patient]:', '<strong>👤 Patient:</strong>')}</div>`;
@@ -938,6 +956,12 @@ class DoctorPatientApp {
         console.log("🗑️ Content cleared");
     }
     
+    /** Speaker tag for the clinician, e.g. "👨‍⚕️ Doctor" or "🧑‍⚕️ Nurse" */
+    clinicianTag() {
+        const role = this.clinicianRole || "Doctor";
+        return `${this.clinicianIcon || "👨‍⚕️"} ${role}`;
+    }
+
     /**
      * Reset: reload the page with the same doctor/patient URL, discarding the conversation
      */
@@ -1174,7 +1198,7 @@ class DoctorPatientApp {
         // Build Original Conversation with timestamps
         let originalHTML = "";
         data.transcript.forEach((entry, index) => {
-            const speaker = entry.role === "Doctor" ? "👨‍⚕️ Doctor" : "👤 Patient";
+            const speaker = entry.role === "Doctor" ? this.clinicianTag() : "👤 Patient";
             const speakerClass = entry.role === "Doctor" ? "speaker-doctor" : "speaker-patient";
             const timestamp = entry.start ? `<span class="timestamp">[${entry.start}]</span>` : "";
             originalHTML += `<div class="${speakerClass}">${timestamp} <strong>${speaker}:</strong> ${entry.text}</div>`;
@@ -1184,7 +1208,7 @@ class DoctorPatientApp {
         // Build Doctor View (English only, full transcript)
         let doctorHTML = "";
         data.transcript.forEach((entry) => {
-            const speaker = entry.role === "Doctor" ? "👨‍⚕️ Doctor" : "👤 Patient";
+            const speaker = entry.role === "Doctor" ? this.clinicianTag() : "👤 Patient";
             const speakerClass = entry.role === "Doctor" ? "speaker-doctor" : "speaker-patient";
             // Doctor view is always in English, using the text as-is
             doctorHTML += `<div class="${speakerClass}"><strong>${speaker}:</strong> ${entry.text}</div>`;
@@ -1194,7 +1218,7 @@ class DoctorPatientApp {
         // Build Patient View (Patient's selected language)
         let patientHTML = "";
         data.transcript.forEach((entry) => {
-            const speaker = entry.role === "Doctor" ? "👨‍⚕️ Doctor" : "👤 Patient";
+            const speaker = entry.role === "Doctor" ? this.clinicianTag() : "👤 Patient";
             const speakerClass = entry.role === "Doctor" ? "speaker-doctor" : "speaker-patient";
             // Use translated text if available and different language
             const displayText = data.translated && this.doctorLang !== this.patientLang ? entry.text : entry.text;

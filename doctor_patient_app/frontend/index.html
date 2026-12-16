@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Doctor-Patient Interactive Conversation</title>
-    <link rel="stylesheet" href="/static/styles.css?v=20261216">
+    <link rel="stylesheet" href="/static/styles.css?v=20261216b">
 </head>
 <body>
     <div class="container">
@@ -19,12 +19,12 @@
                 <!-- Language Selection -->
                 <div class="language-group">
                     <div class="language-control">
-                        <label>👨‍⚕️ Doctor Name:</label>
+                        <label id="clinician-name-label">👨‍⚕️ Doctor Name:</label>
                         <span id="current-doctor-name" class="name-field">-</span>
                     </div>
 
                     <div class="language-control">
-                        <label for="doctor-lang">🏥 Doctor Language:</label>
+                        <label for="doctor-lang" id="clinician-lang-label">🏥 Doctor Language:</label>
                         <select id="doctor-lang">
                             <option value="en">English (en)</option>
                             <option value="es">Spanish (es)</option>
@@ -148,7 +148,7 @@
             <!-- Box 2: Doctor Language -->
             <div id="box-doctor-container" class="box box-2">
                 <div class="box-header">
-                    <h2>🟩 Doctor Window</h2>
+                    <h2 id="clinician-window-title">🟩 Doctor Window</h2>
                     <span class="box-info" id="box-doctor-lang">English</span>
                 </div>
                 <div class="box-content" id="box-doctor">
@@ -361,6 +361,6 @@
         </div>
     </div>
 
-    <script src="/static/app.js?v=20261216"></script>
+    <script src="/static/app.js?v=20261216b"></script>
 </body>
 </html>
