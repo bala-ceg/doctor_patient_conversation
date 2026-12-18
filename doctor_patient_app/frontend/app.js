@@ -189,6 +189,7 @@ class DoctorPatientApp {
             : "Doctor";
         this.clinicianIcon = /admin/i.test(this.clinicianRole) ? "🧑‍💼"
             : this.clinicianRole === "Doctor" ? "👨‍⚕️" : "🧑‍⚕️";
+        this.timer.textContent = this.idleTimerText();
         if (this.clinicianRole !== "Doctor") {
             const setText = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
             setText("clinician-name-label", `${this.clinicianIcon} ${this.clinicianRole} Name:`);
@@ -947,7 +948,7 @@ class DoctorPatientApp {
             entries: []
         };
         this.clearBoxes();
-        this.timer.textContent = "00:00 / 05:00";
+        this.timer.textContent = this.idleTimerText();
         this.timer.classList.remove("timer-warning");
         this.statusText.textContent = "Ready";
         this.statusText.classList.remove("error", "recording");
@@ -957,6 +958,22 @@ class DoctorPatientApp {
         console.log("🗑️ Content cleared");
     }
     
+    /** Recording limit for the URL role: Doctor 15 min, Nurse 10 min, Office Admin 5 min */
+    recordingLimitMs() {
+        const role = (this.clinicianRole || "Doctor").toLowerCase();
+        const limits = DoctorPatientApp.RECORDING_LIMIT_MIN;
+        const minutes = /admin/.test(role) ? limits.admin
+            : /nurse/.test(role) ? limits.nurse
+            : limits.doctor;
+        return minutes * 60 * 1000;
+    }
+
+    /** Timer text before recording, e.g. "00:00 / 15:00" */
+    idleTimerText() {
+        const min = this.recordingLimitMs() / 60000;
+        return `00:00 / ${String(min).padStart(2, "0")}:00`;
+    }
+
     /** Speaker tag for the clinician, e.g. "👨‍⚕️ Doctor" or "🧑‍⚕️ Nurse" */
     clinicianTag() {
         const role = this.clinicianRole || "Doctor";
@@ -997,7 +1014,7 @@ class DoctorPatientApp {
             const total = Math.floor(ms / 1000);
             return `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
         };
-        const limit = DoctorPatientApp.MAX_RECORDING_MS;
+        const limit = this.recordingLimitMs();
         this.timer.classList.remove("timer-warning");
         this.timerInterval = setInterval(() => {
             const elapsed = Math.min(Date.now() - this.recordingStartTime, limit);
@@ -1008,7 +1025,7 @@ class DoctorPatientApp {
                 // Time limit reached: stop and save like the Stop button
                 this.stopTimer();
                 console.log("⏱️ Recording time limit reached - stopping");
-                this.statusText.textContent = "Time limit reached (5 min)";
+                this.statusText.textContent = `Time limit reached (${limit / 60000} min)`;
                 this.stopRecording();
             }
         }, 200);
@@ -2015,8 +2032,8 @@ class DoctorPatientApp {
     }
 }
 
-// Maximum recording length per conversation (5 minutes)
-DoctorPatientApp.MAX_RECORDING_MS = 5 * 60 * 1000;
+// Maximum recording length per conversation, by clinician role (minutes)
+DoctorPatientApp.RECORDING_LIMIT_MIN = { doctor: 15, nurse: 10, admin: 5 };
 
 // Initialize app when DOM is ready
 document.addEventListener("DOMContentLoaded", () => {
