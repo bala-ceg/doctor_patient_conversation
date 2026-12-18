@@ -947,7 +947,8 @@ class DoctorPatientApp {
             entries: []
         };
         this.clearBoxes();
-        this.timer.textContent = "00:00";
+        this.timer.textContent = "00:00 / 05:00";
+        this.timer.classList.remove("timer-warning");
         this.statusText.textContent = "Ready";
         this.statusText.classList.remove("error", "recording");
         this.downloadBtn.disabled = true;
@@ -992,13 +993,25 @@ class DoctorPatientApp {
      * Start timer
      */
     startTimer() {
+        const fmt = (ms) => {
+            const total = Math.floor(ms / 1000);
+            return `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
+        };
+        const limit = DoctorPatientApp.MAX_RECORDING_MS;
+        this.timer.classList.remove("timer-warning");
         this.timerInterval = setInterval(() => {
-            const elapsed = Date.now() - this.recordingStartTime;
-            const seconds = Math.floor(elapsed / 1000);
-            const minutes = Math.floor(seconds / 60);
-            const secs = seconds % 60;
-            this.timer.textContent = `${String(minutes).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
-        }, 100);
+            const elapsed = Math.min(Date.now() - this.recordingStartTime, limit);
+            this.timer.textContent = `${fmt(elapsed)} / ${fmt(limit)}`;
+            // Warn in the last 30 seconds
+            this.timer.classList.toggle("timer-warning", limit - elapsed <= 30000);
+            if (elapsed >= limit && this.isRecording) {
+                // Time limit reached: stop and save like the Stop button
+                this.stopTimer();
+                console.log("⏱️ Recording time limit reached - stopping");
+                this.statusText.textContent = "Time limit reached (5 min)";
+                this.stopRecording();
+            }
+        }, 200);
     }
     
     /**
@@ -2001,6 +2014,9 @@ class DoctorPatientApp {
         this.errorModal.style.display = "none";
     }
 }
+
+// Maximum recording length per conversation (5 minutes)
+DoctorPatientApp.MAX_RECORDING_MS = 5 * 60 * 1000;
 
 // Initialize app when DOM is ready
 document.addEventListener("DOMContentLoaded", () => {

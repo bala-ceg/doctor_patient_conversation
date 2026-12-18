@@ -1493,3 +1493,7 @@ body { overflow: hidden; }
 .controls-section .button-group { flex: 1 1 0; min-width: 0; gap: 5px; }
 .controls-section .button-group .btn { padding: 7px 6px; }
 .controls-section .button-group .btn { min-width: max-content; }
+
+/* ---- 5-minute recording limit: warn in the last 30 seconds ---- */
+.timer-value { white-space: nowrap; }
+.timer-value.timer-warning { color: #c0392b; }
