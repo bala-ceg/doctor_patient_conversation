@@ -184,10 +184,25 @@ class DoctorPatientApp {
             .replace(/[_-]+/g, " ")
             .replace(/([a-z])([A-Z])/g, "$1 $2")
             .trim();
-        this.clinicianRole = /^[A-Za-z][A-Za-z ]{0,30}$/.test(role)
-            ? role.toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase()).replace(/\s+/g, " ")
-            : "Doctor";
-        this.clinicianIcon = /admin/i.test(this.clinicianRole) ? "🧑‍💼"
+        // Known role codes, e.g. role=OffAdm from the login app
+        const key = role.toLowerCase().replace(/\s+/g, "");
+        const aliases = {
+            doctor: "Doctor", dr: "Doctor", doc: "Doctor",
+            nurse: "Nurse", rn: "Nurse",
+            offadm: "Office Admin", officeadmin: "Office Admin", offadmin: "Office Admin",
+            officeadm: "Office Admin", admin: "Office Admin",
+        };
+        this.clinicianRole = aliases[key]
+            || (/^[A-Za-z][A-Za-z ]{0,30}$/.test(role)
+                ? role.toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase()).replace(/\s+/g, " ")
+                : "Doctor");
+        // Short word for the page title: Doctor-Patient, Nurse-Patient, Admin-Patient
+        const titleWord = this.clinicianRole === "Office Admin" ? "Admin" : this.clinicianRole;
+        const pageTitle = `${titleWord}-Patient Interactive Conversation`;
+        document.title = pageTitle;
+        const h1 = document.querySelector(".header h1");
+        if (h1) h1.textContent = `🎤 ${pageTitle}`;
+        this.clinicianIcon = this.clinicianRole === "Office Admin" ? "🧑‍💼"
             : this.clinicianRole === "Doctor" ? "👨‍⚕️" : "🧑‍⚕️";
         this.timer.textContent = this.idleTimerText();
         if (this.clinicianRole !== "Doctor") {
