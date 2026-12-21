@@ -196,9 +196,9 @@ class DoctorPatientApp {
             || (/^[A-Za-z][A-Za-z ]{0,30}$/.test(role)
                 ? role.toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase()).replace(/\s+/g, " ")
                 : "Doctor");
-        // Short word for the page title: Doctor-Patient, Nurse-Patient, Admin-Patient
+        // Page title: "<Staff role> - Patient Multi-Lingual App"
         const titleWord = this.clinicianRole === "Office Admin" ? "Admin" : this.clinicianRole;
-        const pageTitle = `${titleWord}-Patient Interactive Conversation`;
+        const pageTitle = `${titleWord} - Patient Multi-Lingual App`;
         document.title = pageTitle;
         const h1 = document.querySelector(".header h1");
         if (h1) h1.textContent = `🎤 ${pageTitle}`;
