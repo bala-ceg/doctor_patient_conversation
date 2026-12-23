@@ -154,6 +154,7 @@ class DoctorPatientApp {
         this.doctorLangSelect.addEventListener("change", (e) => {
             this.doctorLang = e.target.value;
             this.boxDoctorLang.textContent = this.getLangName(this.doctorLang);
+            this.syncDictationLanguage();
             this.updateBoxVisibility();
         });
         
@@ -196,9 +197,18 @@ class DoctorPatientApp {
             || (/^[A-Za-z][A-Za-z ]{0,30}$/.test(role)
                 ? role.toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase()).replace(/\s+/g, " ")
                 : "Doctor");
-        // Page title: "<Staff role> - Patient Multi-Lingual App"
+        // Dictation mode (mode=dictation, opened by "Record Patient Notes"):
+        // one speaker, no Patient Language, 3-minute limit.
+        this.dictation = (params.get("mode") || "").toLowerCase() === "dictation";
+        if (this.dictation) {
+            const patientLangControl = this.patientLangSelect.closest(".language-control");
+            if (patientLangControl) patientLangControl.style.display = "none";
+            this.syncDictationLanguage();
+            this.updateBoxVisibility();
+        }
+        // Page title: "<Staff role> - Patient Multi-Lingual App" / "... Dictation App"
         const titleWord = this.clinicianRole === "Office Admin" ? "Admin" : this.clinicianRole;
-        const pageTitle = `${titleWord} - Patient Multi-Lingual App`;
+        const pageTitle = `${titleWord} - Patient ${this.dictation ? "Dictation" : "Multi-Lingual"} App`;
         document.title = pageTitle;
         const h1 = document.querySelector(".header h1");
         if (h1) h1.textContent = `🎤 ${pageTitle}`;
@@ -546,6 +556,7 @@ class DoctorPatientApp {
      */
     async startRecording() {
         try {
+            this.syncDictationLanguage();
             // Get selected languages
             this.doctorLang = this.doctorLangSelect.value;
             this.patientLang = this.patientLangSelect.value;
@@ -974,10 +985,21 @@ class DoctorPatientApp {
         console.log("🗑️ Content cleared");
     }
     
-    /** Recording limit for the URL role: Doctor 15 min, Nurse 10 min, Office Admin 5 min */
+    /**
+     * Dictation mode has no Patient Language: keep it equal to the clinician
+     * language so there is no translation and only Box #1 is shown.
+     */
+    syncDictationLanguage() {
+        if (!this.dictation) return;
+        this.patientLangSelect.value = this.doctorLangSelect.value;
+        this.patientLang = this.patientLangSelect.value;
+    }
+
+    /** Recording limit: dictation 3 min; otherwise by URL role (Doctor 15, Nurse 10, Office Admin 5) */
     recordingLimitMs() {
-        const role = (this.clinicianRole || "Doctor").toLowerCase();
         const limits = DoctorPatientApp.RECORDING_LIMIT_MIN;
+        if (this.dictation) return limits.dictation * 60 * 1000;
+        const role = (this.clinicianRole || "Doctor").toLowerCase();
         const minutes = /admin/.test(role) ? limits.admin
             : /nurse/.test(role) ? limits.nurse
             : limits.doctor;
@@ -2056,7 +2078,7 @@ class DoctorPatientApp {
 }
 
 // Maximum recording length per conversation, by clinician role (minutes)
-DoctorPatientApp.RECORDING_LIMIT_MIN = { doctor: 15, nurse: 10, admin: 5 };
+DoctorPatientApp.RECORDING_LIMIT_MIN = { doctor: 15, nurse: 10, admin: 5, dictation: 3 };
 
 // Initialize app when DOM is ready
 document.addEventListener("DOMContentLoaded", () => {
