@@ -212,6 +212,7 @@ class DoctorPatientApp {
             setText("clinician-window-title", `🟩 ${this.clinicianRole} Window`);
         }
         this.urlPatient = fromUrl(params.get("patient"), params.get("patient_id"));
+        this.tenantId = params.get("tenant_id") || "";
         if (this.urlDoctor) {
             this.selectedDoctor = { ...this.urlDoctor };
             this.currentDoctorName.textContent = this.urlDoctor.full_name;
@@ -989,6 +990,14 @@ class DoctorPatientApp {
         return `00:00 / ${String(min).padStart(2, "0")}:00`;
     }
 
+    /** Export file name: <Tenant_Id>-<doctor_Id>-YYYY-MM-DD-HH-MM-SS (UTC); "NA" when an id is missing */
+    exportBaseName() {
+        const safe = (v) => String(v || "").replace(/[^A-Za-z0-9_-]/g, "") || "NA";
+        const doctorId = this.urlDoctor?.id || this.selectedDoctor?.id;
+        const stamp = new Date().toISOString().slice(0, 19).replace(/[T:]/g, "-");
+        return `${safe(this.tenantId)}-${safe(doctorId)}-${stamp}`;
+    }
+
     /** Speaker tag for the clinician, e.g. "👨‍⚕️ Doctor" or "🧑‍⚕️ Nurse" */
     clinicianTag() {
         const role = this.clinicianRole || "Doctor";
@@ -1089,8 +1098,7 @@ class DoctorPatientApp {
      * Export as formatted text
      */
     exportText() {
-        const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
-        const filename = `conversation_${timestamp}.txt`;
+        const filename = `${this.exportBaseName()}.txt`;
         
         let content = "=".repeat(80) + "\n";
         content += "DOCTOR-PATIENT REAL-TIME CONVERSATION TRANSCRIPT\n";
