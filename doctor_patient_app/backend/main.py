@@ -1065,6 +1065,7 @@ if __name__ == "__main__":
     uvicorn.run(
         app,
         host="0.0.0.0",
-        port=8000,
+        # VM runs on 8001; override with DOC_PATIENT_PORT (e.g. 8000 locally).
+        port=int(os.getenv("DOC_PATIENT_PORT", "8001")),
         log_level="info"
     )
