@@ -17,6 +17,7 @@ from io import BytesIO
 
 from soniox_ws import SonioxWSClient
 from langchain_router import LangChainRouter
+import usage
 from audio_stream import AudioStreamProcessor
 from utils import RecordingManager
 from database import get_db
@@ -123,6 +124,13 @@ async def websocket_endpoint(websocket: WebSocket):
         doctor_name = init_data.get("doctor_name", "Doctor")
         patient_id = init_data.get("patient_id")
         patient_name = init_data.get("patient_name", "Patient")
+        usage_meta = {
+            "tenant_id": init_data.get("tenant_id"),
+            "role": init_data.get("role"),
+            "doctor_id": init_data.get("doctor_id"),
+            "patient_id": patient_id,
+        }
+        session_started_at = usage.now_utc()
         
         # Initialize components
         soniox_client = SonioxWSClient()
@@ -307,7 +315,24 @@ async def websocket_endpoint(websocket: WebSocket):
     finally:
         # Close Soniox connection
         if soniox_client:
-            await soniox_client.close()
+            try:
+                await soniox_client.close()
+            except BaseException as e:  # still record usage if close fails (e.g. shutdown)
+                print(f"⚠️ Soniox close failed: {e!r}")
+            # Record Soniox usage (VOICE_TO_TEXT) for this session, even if it ended on an error
+            try:
+                record = usage.build_record(
+                    audio_bytes=soniox_client.audio_bytes,
+                    started_at=session_started_at,
+                    ended_at=usage.now_utc(),
+                    model=soniox_client.model,
+                    doctor_lang=doctor_lang,
+                    patient_lang=patient_lang,
+                    meta=usage_meta,
+                )
+                await asyncio.to_thread(usage.record_usage, record)
+            except Exception as e:
+                print(f"⚠️ Usage tracking failed: {e}")
         
         # Save conversation if there's content
         if router and router.boxes.original.strip():

@@ -55,3 +55,6 @@ recordings
 # OS
 Thumbs.db
 .DS_Store
+
+# Soniox usage records (VOICE_TO_TEXT)
+backend/usage/

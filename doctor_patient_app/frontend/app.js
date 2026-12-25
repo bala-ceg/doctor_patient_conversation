@@ -221,6 +221,15 @@ class DoctorPatientApp {
             setText("clinician-lang-label", `🏥 ${this.clinicianRole} Language:`);
             setText("clinician-window-title", `🟩 ${this.clinicianRole} Window`);
         }
+        // Admin roles: one full-width "Admin - Patient Summary" box, no Conclusion box
+        if (/admin/i.test(this.clinicianRole)) {
+            const conclusionPanel = document.getElementById("conclusion-header")?.closest(".summary-panel");
+            if (conclusionPanel) conclusionPanel.style.display = "none";
+            const summaryTitle = document.querySelector("#clinical-summary-header h2");
+            if (summaryTitle) summaryTitle.textContent = "🩺 Admin - Patient Summary";
+            const summaryContainer = document.querySelector("#medical-summary-section .summary-container");
+            if (summaryContainer) summaryContainer.style.gridTemplateColumns = "1fr";
+        }
         this.urlPatient = fromUrl(params.get("patient"), params.get("patient_id"));
         this.tenantId = params.get("tenant_id") || "";
         if (this.urlDoctor) {
@@ -677,7 +686,11 @@ class DoctorPatientApp {
             // Send initial configuration with participant info
             const config = {
                 doctor_lang: this.doctorLang,
-                patient_lang: this.patientLang
+                patient_lang: this.patientLang,
+                // For VOICE_TO_TEXT usage tracking
+                tenant_id: this.tenantId || null,
+                role: this.clinicianRole || "Doctor",
+                doctor_id: this.urlDoctor?.id || null
             };
             
             // Add participant info if selected

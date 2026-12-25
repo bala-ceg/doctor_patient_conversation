@@ -24,6 +24,7 @@ class SonioxWSClient:
         self.patient_lang = "te"
         self.config_sent = False
         self.connected = False
+        self.audio_bytes = 0  # audio actually sent to Soniox (for VOICE_TO_TEXT usage)
     
     async def connect(self, doctor_lang: str = "en", patient_lang: str = "en"):
         """Initialize WebSocket connection to Soniox"""
@@ -104,6 +105,7 @@ class SonioxWSClient:
         
         try:
             await self.ws.send(chunk)
+            self.audio_bytes += len(chunk)
         except websockets.exceptions.ConnectionClosed:
             print("Soniox connection closed unexpectedly")
             self.connected = False
