@@ -116,7 +116,7 @@ class DoctorPatientApp {
         this.transcriptEditor = document.getElementById("transcript-editor");
         this.generateSummaryBtn = document.getElementById("generate-summary-btn");
         this.generatingIndicator = document.getElementById("generating-indicator");
-        this.medicalSummaryModalSection = document.getElementById("medical-summary-section");
+        this.medicalSummaryModalSection = document.getElementById("modal-medical-summary-section");
         this.conclusionModalSection = document.getElementById("conclusion-section");
         this.summaryEditor = document.getElementById("summary-editor");
         this.conclusionEditor = document.getElementById("conclusion-editor");
@@ -279,22 +279,69 @@ class DoctorPatientApp {
      */
     getLangName(code) {
         const names = {
+            "af": "Afrikaans",
+            "sq": "Albanian",
+            "ar": "Arabic",
+            "az": "Azerbaijani",
+            "eu": "Basque",
+            "be": "Belarusian",
+            "bn": "Bengali",
+            "bs": "Bosnian",
+            "bg": "Bulgarian",
+            "ca": "Catalan",
+            "zh": "Chinese",
+            "hr": "Croatian",
+            "cs": "Czech",
+            "da": "Danish",
+            "nl": "Dutch",
             "en": "English",
-            "es": "Spanish",
+            "et": "Estonian",
+            "fi": "Finnish",
             "fr": "French",
+            "gl": "Galician",
             "de": "German",
+            "el": "Greek",
+            "gu": "Gujarati",
+            "he": "Hebrew",
             "hi": "Hindi",
-            "te": "Telugu",
-            "ta": "Tamil",
+            "hu": "Hungarian",
+            "is": "Icelandic",
+            "id": "Indonesian",
+            "it": "Italian",
+            "ja": "Japanese",
             "kn": "Kannada",
+            "kk": "Kazakh",
+            "ko": "Korean",
+            "lv": "Latvian",
+            "lt": "Lithuanian",
+            "mk": "Macedonian",
+            "ms": "Malay",
             "ml": "Malayalam",
             "mr": "Marathi",
-            "gu": "Gujarati",
-            "bn": "Bengali",
+            "no": "Norwegian",
+            "fa": "Persian",
+            "pl": "Polish",
+            "pt": "Portuguese",
             "pa": "Punjabi",
-            "or": "Odia",
-            "as": "Assamese",
-            "ur": "Urdu"
+            "ro": "Romanian",
+            "ru": "Russian",
+            "sr": "Serbian",
+            "sk": "Slovak",
+            "sl": "Slovenian",
+            "es": "Spanish",
+            "su": "Sundanese",
+            "sw": "Swahili",
+            "sv": "Swedish",
+            "tl": "Tagalog",
+            "ta": "Tamil",
+            "te": "Telugu",
+            "th": "Thai",
+            "tr": "Turkish",
+            "uk": "Ukrainian",
+            "ur": "Urdu",
+            "uz": "Uzbek",
+            "vi": "Vietnamese",
+            "cy": "Welsh"
         };
         return names[code] || code.toUpperCase();
     }
@@ -1942,6 +1989,9 @@ class DoctorPatientApp {
             // Populate summary and conclusion editors
             this.summaryEditor.value = data.conversation_data.summary;
             this.conclusionEditor.value = data.conversation_data.conclusion;
+
+            // Fill the Clinical Summary / Conclusion panels under the conversation
+            this.displaySummaryAndConclusion();
             
             // Show sections
             this.medicalSummaryModalSection.style.display = "block";
