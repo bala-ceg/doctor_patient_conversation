@@ -72,7 +72,7 @@ def build_record(*, audio_bytes: int, started_at: datetime, ended_at: datetime,
         "role": meta.get("role") or None,
         "doctor_id": meta.get("doctor_id") or None,
         "patient_id": meta.get("patient_id") or None,
-        "estimated_cost_usd": estimate_cost(seconds, translation),
+        "base_cost_usd": estimate_cost(seconds, translation),
     }
 
 
@@ -111,14 +111,14 @@ def _insert_db(record: Dict[str, Any]) -> None:
                     role VARCHAR(32),
                     doctor_id VARCHAR(64),
                     patient_id VARCHAR(64),
-                    estimated_cost_usd NUMERIC(12,6),
+                    base_cost_usd NUMERIC(12,6),
                     created_at TIMESTAMPTZ DEFAULT NOW()
                 )
             """)
             cur.execute("""
                 INSERT INTO voice_to_text_usage
                 (service_type, provider, model, started_at, ended_at, audio_seconds, translation,
-                 doctor_lang, patient_lang, tenant_id, role, doctor_id, patient_id, estimated_cost_usd)
+                 doctor_lang, patient_lang, tenant_id, role, doctor_id, patient_id, base_cost_usd)
                 VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
             """, (record["service_type"], record["provider"], record["model"],
                   record["started_at"], record["ended_at"], record["audio_seconds"],
@@ -126,7 +126,7 @@ def _insert_db(record: Dict[str, Any]) -> None:
                   record["tenant_id"], record["role"],
                   None if record["doctor_id"] is None else str(record["doctor_id"]),
                   None if record["patient_id"] is None else str(record["patient_id"]),
-                  record["estimated_cost_usd"]))
+                  record["base_cost_usd"]))
     finally:
         conn.close()
 
@@ -137,7 +137,7 @@ def record_usage(record: Dict[str, Any]) -> None:
         return
     try:
         _append_jsonl(record)
-        print(f"📊 {SERVICE_TYPE}: {record['audio_seconds']}s audio, cost={record['estimated_cost_usd']}")
+        print(f"📊 {SERVICE_TYPE}: {record['audio_seconds']}s audio, cost={record['base_cost_usd']}")
     except Exception as e:
         print(f"⚠️ Usage log write failed: {e}")
     if os.getenv("USAGE_DB_ENABLED", "").lower() == "true":
